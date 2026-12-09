@@ -22,6 +22,8 @@ def target_path():
 def deliver():
     with io.open(source_path(), encoding="utf-8") as src:
         text = src.read()
+    if not text.strip():
+        raise ValueError("entry.txt is empty, nothing to submit")
     target = target_path()
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with io.open(target, "w", encoding="utf-8") as dst:
